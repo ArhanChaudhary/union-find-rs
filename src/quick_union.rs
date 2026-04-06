@@ -93,6 +93,16 @@ impl<V: Union> UnionFind<V> for QuickUnionUf<V> {
     }
 }
 
+impl<V: Union> QuickUnionUf<V> {
+    pub fn link_parent(&self) -> &[usize] {
+        &self.link_parent
+    }
+
+    pub fn payload(&self) -> &[Option<V>] {
+        &self.payload
+    }
+}
+
 impl<A: Union> FromIterator<A> for QuickUnionUf<A> {
     #[inline]
     fn from_iter<T: IntoIterator<Item = A>>(iterator: T) -> QuickUnionUf<A> {
